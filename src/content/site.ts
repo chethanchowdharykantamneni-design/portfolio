@@ -8,7 +8,7 @@ export const site = {
   tagline: "I turn ideas into working products.",
   description:
     "K. Chethan Chowdhary — B.Tech Computer Science (AI) student at Newton School of Technology, S-VYASA. Builds voice-first apps, tools that protect people, and interfaces that feel easy.",
-  url: "https://chethan-portfolio.vercel.app",
+  url: "https://chethan-portfolio-gules.vercel.app",
   city: "Bengaluru",
   timeZone: "Asia/Kolkata",
   email: "chethanchowdharykantamneni@gmail.com",
