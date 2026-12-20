@@ -1,0 +1,25 @@
+.hero {
+  padding: calc(var(--header-h) + 70px) 0 40px;
+}
+.kicker {
+  font-size: 18px;
+}
+.name {
+  font-size: clamp(48px, 8.4vw, 116px);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  margin: 12px 0 18px;
+}
+.tag {
+  font-size: clamp(17px, 1.6vw, 21px);
+  color: var(--ink-2);
+}
+.statement {
+  margin-top: 48px;
+  max-width: 24ch;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}

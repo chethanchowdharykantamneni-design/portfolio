@@ -1,0 +1,264 @@
+.work {
+  position: relative;
+  height: calc(var(--n) * 75vh + 100vh);
+  scroll-margin-top: 0;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--header-h);
+  overflow: hidden;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 440px);
+  gap: clamp(40px, 7vw, 120px);
+  align-items: center;
+}
+
+/* ---------- The list ---------- */
+.listWrap {
+  position: relative;
+  margin-top: clamp(28px, 6vh, 64px);
+  padding-right: 44px;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(10px, 1.6vh, 16px) 0;
+  position: relative;
+}
+.rowName {
+  position: relative;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: #a19d95;
+  transition: color 0.35s, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rowText {
+  position: relative;
+}
+.swipe {
+  position: absolute;
+  left: -0.25em;
+  right: -0.25em;
+  top: 12%;
+  bottom: 4%;
+  border-radius: 0.2em 0.4em 0.3em 0.25em;
+  background: var(--mark);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 2px -14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--mark), transparent 85%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.row[data-active="true"] .rowName {
+  color: var(--ink);
+  transform: translateX(14px);
+}
+.row[data-active="true"] .swipe {
+  transform: scaleX(1);
+}
+.row[data-active="true"]::before {
+  opacity: 0.35;
+}
+.row:hover .rowName {
+  color: var(--ink);
+}
+.rowKind {
+  position: relative;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  transition: background-size 0.6s;
+  background:
+    linear-gradient(var(--blue), var(--blue)) no-repeat 50% 0 / 2px calc(var(--p) * 100%),
+    radial-gradient(circle, rgba(18, 19, 23, 0.35) 1.2px, transparent 1.6px) 50% 0 / 6px 8px repeat-y;
+}
+.railPlane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(100% / var(--n));
+  display: grid;
+  place-items: center;
+  transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+.railPlane svg {
+  transform: rotate(-135deg);
+  background: var(--paper);
+  filter: drop-shadow(2px 4px 3px rgba(0, 0, 0, 0.2));
+}
+
+/* ---------- The pile of sheets ---------- */
+.right {
+  position: relative;
+}
+.counter {
+  text-align: right;
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+.pile {
+  position: relative;
+  aspect-ratio: 0.86;
+  max-height: calc(100vh - var(--header-h) - 120px);
+  margin-left: auto;
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 22px;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(40, 30, 10, 0.08), 0 10px 30px rgba(40, 30, 10, 0.12);
+  transition:
+    transform 0.7s cubic-bezier(0.3, 0.8, 0.2, 1),
+    opacity 0.5s;
+  transform-origin: 30% 90%;
+}
+.sheet[data-state="under"] {
+  transform: translate(calc(var(--depth) * 7px), calc(var(--depth) * 8px)) rotate(calc(var(--depth) * 1.6deg));
+}
+.sheet[data-state="under"] > *:not(.tape) {
+  opacity: 0;
+}
+.sheet[data-state="on"] {
+  transform: rotate(-0.8deg);
+}
+.sheet[data-state="on"]:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+.sheet[data-state="gone"] {
+  transform: translate(-60%, -30%) rotate(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  margin-left: -48px;
+  transform: rotate(-2deg);
+  opacity: 0.88;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+.art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin: 10px 0;
+}
+.art svg {
+  width: 100%;
+  height: 100%;
+  max-height: 260px;
+}
+.sheetName {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.sheetSummary {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+.open {
+  margin-top: 14px;
+  font-size: 16px;
+}
+
+/* ---------- Phones ---------- */
+.mobile {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .work {
+    height: auto;
+    padding: 90px 0 40px;
+  }
+  .sticky {
+    display: none;
+  }
+  .mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .mCard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .mName {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+  .mSheet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px 18px 20px;
+    box-shadow: 0 1px 2px rgba(40, 30, 10, 0.08), 0 10px 30px rgba(40, 30, 10, 0.12);
+    transform: rotate(-0.6deg);
+  }
+  .mSheet svg {
+    width: 100%;
+    height: auto;
+  }
+}

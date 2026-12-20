@@ -1,0 +1,296 @@
+.contact {
+  padding: calc(var(--header-h) + 60px) 0 120px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(340px, 520px);
+  gap: clamp(40px, 7vw, 110px);
+  align-items: end;
+}
+
+.kicker {
+  font-size: 18px;
+}
+.title {
+  font-size: clamp(54px, 7.4vw, 104px);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  margin: 10px 0 22px;
+}
+.lede {
+  font-size: clamp(17px, 1.5vw, 20px);
+  color: var(--ink-2);
+  max-width: 28ch;
+}
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 34px 0 22px;
+  max-width: 440px;
+}
+.small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.emailRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 8px;
+}
+.email {
+  font-size: clamp(17px, 1.7vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.email:hover {
+  color: var(--blue);
+}
+.copy {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+  transition: background 0.2s;
+}
+.copy:hover {
+  background: var(--paper-2);
+}
+.socials {
+  display: flex;
+  gap: 24px;
+  margin-top: 18px;
+  font-size: 15px;
+}
+.socials a:hover {
+  color: var(--blue);
+}
+
+/* ---------- Letter + envelope ---------- */
+.post {
+  position: relative;
+  padding-top: 150px;
+}
+
+.letter {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 0;
+  height: 300px;
+  padding: 26px 28px;
+  background-color: #fdfcf7;
+  background-image: repeating-linear-gradient(transparent 0 33px, rgba(42, 69, 216, 0.16) 33px 34px);
+  background-position: 0 58px;
+  box-shadow: 0 2px 4px rgba(40, 30, 10, 0.08), 0 12px 30px rgba(40, 30, 10, 0.12);
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1);
+  z-index: 1;
+}
+.dear {
+  font-size: 19px;
+}
+.message {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  resize: none;
+  font-size: 19px;
+  line-height: 34px;
+  padding: 0;
+  margin-top: 6px;
+}
+.message::placeholder,
+.from input::placeholder {
+  color: rgba(42, 69, 216, 0.45);
+}
+.message:focus-visible,
+.from input:focus-visible {
+  background: rgba(42, 69, 216, 0.05);
+}
+.from {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 19px;
+}
+.from input {
+  width: 150px;
+  border: 0;
+  border-bottom: 1.5px dashed rgba(42, 69, 216, 0.4);
+  background: transparent;
+  outline: none;
+  font-size: 19px;
+  color: var(--blue);
+}
+
+.envelope {
+  position: relative;
+  z-index: 2;
+  min-height: 260px;
+  padding: 30px 28px 24px;
+  background: #f1ebdd;
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, #d8392f 0 12px, #fff 12px 22px, #2a45d8 22px 34px, #fff 34px 44px) 10;
+  box-shadow: 0 2px 4px rgba(40, 30, 10, 0.1), 0 18px 40px rgba(40, 30, 10, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+.flap {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: -10px;
+  height: 120px;
+  background: linear-gradient(to bottom right, transparent 49.6%, rgba(120, 100, 70, 0.18) 50%, transparent 50.4%),
+    linear-gradient(to bottom left, transparent 49.6%, rgba(120, 100, 70, 0.18) 50%, transparent 50.4%);
+  background-size: 50% 100%;
+  background-position: 0 0, 100% 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.airmail {
+  align-self: flex-start;
+  border: 2px solid var(--blue);
+  color: #d8392f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  padding: 4px 8px;
+  transform: rotate(-3deg);
+  background: #fff;
+}
+.stamp {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 70px;
+  height: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #f7cf45;
+  color: #1d2a8a;
+  font-size: 13px;
+  font-weight: 700;
+  transform: rotate(4deg);
+  /* Perforated edges: holes all round, solid in the middle. */
+  -webkit-mask:
+    radial-gradient(circle 3px, transparent 96%, #000) -4.5px -4.5px / 9px 9px,
+    linear-gradient(#000 0 0) center / calc(100% - 9px) calc(100% - 9px) no-repeat;
+  mask:
+    radial-gradient(circle 3px, transparent 96%, #000) -4.5px -4.5px / 9px 9px,
+    linear-gradient(#000 0 0) center / calc(100% - 9px) calc(100% - 9px) no-repeat;
+  box-shadow: inset 0 0 0 6px #f7cf45, inset 0 0 0 7px rgba(29, 42, 138, 0.4);
+}
+.postmark {
+  position: absolute;
+  right: 104px;
+  top: 40px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 2px solid rgba(40, 40, 50, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(40, 40, 50, 0.65);
+  transform: rotate(-12deg);
+  background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(40, 40, 50, 0.0) 7px 9px);
+}
+.postmark::after {
+  content: "";
+  position: absolute;
+  right: -78px;
+  top: 30px;
+  width: 80px;
+  height: 30px;
+  background: repeating-radial-gradient(ellipse at 0 50%, transparent 0 5px, rgba(40, 40, 50, 0.45) 5px 6.5px);
+  -webkit-mask: linear-gradient(90deg, #000 60%, transparent);
+  mask: linear-gradient(90deg, #000 60%, transparent);
+}
+.address {
+  margin: 34px 0 0 22%;
+  font-size: 20px;
+  line-height: 1.35;
+}
+.sendRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 22px;
+}
+.send {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(42, 69, 216, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.send svg {
+  color: var(--blue);
+}
+.send:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(42, 69, 216, 0.4);
+}
+.sendNote {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.error {
+  color: #c0352b;
+  font-weight: 600;
+}
+
+/* Sending: the letter slides down into the envelope. */
+.post[data-sent="true"] .letter {
+  transform: translateY(150px) scaleY(0.6);
+}
+
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .letter {
+    left: 4%;
+    right: 4%;
+    padding: 20px 18px;
+  }
+  .postmark {
+    display: none;
+  }
+  .address {
+    margin-left: 0;
+    margin-top: 26px;
+  }
+  .from input {
+    width: 120px;
+  }
+}

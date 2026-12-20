@@ -1,0 +1,133 @@
+.timeline {
+  margin-top: 90px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.title {
+  color: #fff;
+  font-size: clamp(36px, 4.6vw, 64px);
+}
+.hint {
+  color: #ffd84d;
+  font-size: clamp(17px, 1.5vw, 21px);
+  transform: rotate(-2deg);
+}
+
+.board {
+  position: relative;
+  height: 500px;
+  margin-top: 36px;
+  cursor: pointer;
+}
+
+.path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.slot {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: max(180px, 19%);
+  transform: rotate(var(--tilt));
+}
+
+.card {
+  position: relative;
+  color: var(--ink);
+  padding: 22px 18px 18px;
+  cursor: default;
+  background-color: #fdfcf7;
+  background-image: repeating-linear-gradient(transparent 0 23px, rgba(42, 69, 216, 0.12) 23px 24px);
+  background-position: 0 58px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16), 0 16px 26px rgba(0, 0, 0, 0.24);
+  will-change: transform;
+}
+.tab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+.done,
+.next {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-6deg);
+}
+.done {
+  color: #d9443a;
+}
+.next {
+  color: var(--blue);
+}
+.cardTitle {
+  margin-top: 8px;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.text {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 24px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1100px) {
+  .slot {
+    width: 190px;
+  }
+}
+
+@media (max-width: 820px) {
+  .board {
+    height: auto;
+    cursor: default;
+  }
+  .path {
+    display: none;
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-left: 22px;
+    border-left: 3px dotted rgba(255, 255, 255, 0.4);
+  }
+  .slot {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    transform: rotate(calc(var(--tilt) / 2));
+  }
+}
