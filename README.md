@@ -14,28 +14,8 @@ timeline. Your photo is `public/me/chethan.webp`.
 After you deploy, set `site.url` in that file to your real address (it is used for SEO
 and the share image).
 
-## Run it
+https://chethan-portfolio-gules.vercel.app/
 
-```bash
-npm install
-npm run dev        # http://localhost:3000
-```
-
-## Check before deploying
-
-```bash
-npm run lint       # type check
-npm run build
-```
-
-## Deploy (Vercel)
-
-```bash
-npx vercel         # preview
-npx vercel --prod  # production
-```
-
-Or push this folder to a GitHub repo and import it at vercel.com/new.
 
 ## Where things are
 
